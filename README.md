@@ -36,7 +36,6 @@ Shisima/
 │   └── ui.h / .cpp     # Button & image drawing helpers
 ├── assets/             # 3D Blender-rendered sprites, icon, and WAV sound effects
 ├── media/              # Gameplay GIF
-├── tools/              # Blender & audio generation scripts
 └── CMakeLists.txt      # Native C++17 / raylib build config
 ```
 
