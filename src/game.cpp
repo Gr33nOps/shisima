@@ -398,12 +398,12 @@ void Game::drawPieces() const {
 
 void Game::drawPlayerCard(Texture2D texture, Rectangle rect, bool active) const {
     Rectangle dest = rect;
-    Color tint = {160, 154, 146, 230};
+    Color tint = {198, 190, 182, 245};
     if (active) {
         dest.x -= 4.0f;
-        dest.y -= 2.0f;
+        dest.y -= 3.0f;
         dest.width += 8.0f;
-        dest.height += 4.0f;
+        dest.height += 6.0f;
         tint = WHITE;
     }
     UI::drawTextureFitted(texture, dest, tint);

@@ -351,11 +351,11 @@ function drawButton(name, r) {
 
 function drawCard(name, x, y, w, h, active) {
   if (active) {
-    drawImg(name, x - 4, y - 2, w + 8, h + 4, 1);
+    drawImg(name, x - 4, y - 3, w + 8, h + 6, 1);
   } else {
     ctx.save();
-    ctx.filter = "brightness(0.68)";
-    drawImg(name, x, y, w, h, 0.92);
+    ctx.filter = "brightness(0.80)";
+    drawImg(name, x, y, w, h, 0.96);
     ctx.restore();
   }
 }
