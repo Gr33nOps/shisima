@@ -8,8 +8,8 @@ MEDIA = os.path.join(ROOT, "media")
 os.makedirs(MEDIA, exist_ok=True)
 
 W, H = 1000, 750
-CX, CY = W * 0.5, H * 0.5 + 45.0
-R = 220.0
+CX, CY = W * 0.5, 420.0
+R = 216.0
 NODE_RATIO = 368.0 / 1024.0
 PIECE_SZ = 78
 
@@ -41,20 +41,20 @@ def main():
     p_cream = load("piece_cream.png", (PIECE_SZ, PIECE_SZ))
     hud_bar = load("hud_bar.png", (W, 90))
     title_logo = load("title_logo.png", (460, 110))
-    btn_vs_ai = load("btn_vs_ai.png", (370, 86))
+    btn_vs_ai = load("btn_vs_ai.png", (370, 88))
     btn_vs_ai_hov = ImageEnhance.Brightness(btn_vs_ai).enhance(1.14)
-    btn_local = load("btn_local.png", (370, 86))
-    btn_menu = load("btn_menu.png", (152, 54))
-    btn_restart = load("btn_restart.png", (152, 54))
-    btn_sound = load("btn_sound_on.png", (54, 54))
-    btn_play_again = load("btn_play_again.png", (264, 72))
-    card_you = load("card_you.png", (184, 84))
+    btn_local = load("btn_local.png", (370, 88))
+    btn_menu = load("btn_menu.png", (156, 56))
+    btn_restart = load("btn_restart.png", (156, 56))
+    btn_sound = load("btn_sound_on.png", (56, 56))
+    btn_play_again = load("btn_play_again.png", (250, 70))
+    card_you = load("card_you.png", (162, 195))
     card_you_dim = ImageEnhance.Brightness(card_you).enhance(0.68)
-    card_ai = load("card_ai.png", (184, 84))
+    card_ai = load("card_ai.png", (162, 195))
     card_ai_dim = ImageEnhance.Brightness(card_ai).enhance(0.68)
-    turn_your = load("turn_your.png", (340, 64))
-    turn_ai = load("turn_ai.png", (340, 64))
-    win_you = load("win_you.png", (520, 268))
+    turn_your = load("turn_your.png", (370, 70))
+    turn_ai = load("turn_ai.png", (370, 70))
+    win_you = load("win_you.png", (518, 280))
 
     frames = []
     durations = []
@@ -116,14 +116,14 @@ def main():
 
         paste(frame, hud_bar, 0, 0)
         paste(frame, btn_menu, 20, 15)
-        paste(frame, btn_restart, W - 244, 15)
-        paste(frame, btn_sound, W - 74, 15)
+        paste(frame, btn_restart, W - 252, 15)
+        paste(frame, btn_sound, W - 76, 15)
 
         if not show_win:
-            paste(frame, turn_your if turn == 0 else turn_ai, W * 0.5 - 170, 10)
+            paste(frame, turn_your if turn == 0 else turn_ai, W * 0.5 - 185, 8)
 
-        paste(frame, card_you if (turn == 0 and not show_win) else card_you_dim, 20, 114)
-        paste(frame, card_ai if (turn == 1 and not show_win) else card_ai_dim, W - 204, 114)
+        paste(frame, card_you if (turn == 0 and not show_win) else card_you_dim, 20, 322)
+        paste(frame, card_ai if (turn == 1 and not show_win) else card_ai_dim, W - 182, 322)
 
         if win_line:
             ov2 = Image.new("RGBA", (W, H), (0, 0, 0, 0))
@@ -135,11 +135,10 @@ def main():
 
         if show_win:
             dim = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-            ImageDraw.Draw(dim).rectangle((0, 86, W, H), fill=(0, 0, 0, 125))
+            ImageDraw.Draw(dim).rectangle((0, 86, W, H), fill=(0, 0, 0, 130))
             frame = Image.alpha_composite(frame, dim)
-            ptop = H * 0.5 - 134 + 22
-            paste(frame, win_you, W * 0.5 - 260, ptop)
-            paste(frame, btn_play_again, W * 0.5 - 132, ptop + 166)
+            paste(frame, win_you, W * 0.5 - 259, 280)
+            paste(frame, btn_play_again, W * 0.5 - 125, 448)
 
         return frame
 

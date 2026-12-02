@@ -15,7 +15,7 @@ static constexpr float PIECE_SIZE = 78.0f;
 Game::Game(int width, int height)
     : screenWidth(width),
       screenHeight(height),
-      board({(float)width * 0.5f, (float)height * 0.5f + 45.0f}, 220.0f),
+      board({(float)width * 0.5f, 420.0f}, 216.0f),
       currentPlayer(0),
       selectedPoint(-1),
       hoveredPoint(-1),
@@ -34,14 +34,13 @@ Game::Game(int width, int height)
     }
 
     float menuColX = 710.0f;
-    btnVsAI = {{menuColX - 185.0f, 310.0f, 370.0f, 86.0f}};
-    btnLocal = {{menuColX - 185.0f, 420.0f, 370.0f, 86.0f}};
+    btnVsAI = {{menuColX - 185.0f, 310.0f, 370.0f, 88.0f}};
+    btnLocal = {{menuColX - 185.0f, 422.0f, 370.0f, 88.0f}};
 
-    btnMenu = {{20.0f, 15.0f, 152.0f, 54.0f}};
-    btnRestart = {{(float)screenWidth - 244.0f, 15.0f, 152.0f, 54.0f}};
-    btnSound = {{(float)screenWidth - 74.0f, 15.0f, 54.0f, 54.0f}};
-    float plaqueTop = (float)screenHeight * 0.5f - 134.0f + 22.0f;
-    btnPlayAgain = {{(float)screenWidth * 0.5f - 132.0f, plaqueTop + 166.0f, 264.0f, 72.0f}};
+    btnMenu = {{20.0f, 15.0f, 156.0f, 56.0f}};
+    btnRestart = {{(float)screenWidth - 252.0f, 15.0f, 156.0f, 56.0f}};
+    btnSound = {{(float)screenWidth - 76.0f, 15.0f, 56.0f, 56.0f}};
+    btnPlayAgain = {{(float)screenWidth * 0.5f - 125.0f, 448.0f, 250.0f, 70.0f}};
 }
 
 Game::~Game() {
@@ -424,9 +423,9 @@ void Game::drawHUD() const {
         } else {
             turnTex = (currentPlayer == 0) ? assets.turnP1 : assets.turnP2;
         }
-        float bannerW = 340.0f;
-        float bannerH = 64.0f;
-        UI::drawTextureFitted(turnTex, {(float)screenWidth * 0.5f - bannerW * 0.5f, 10.0f, bannerW, bannerH});
+        float bannerW = 370.0f;
+        float bannerH = 70.0f;
+        UI::drawTextureFitted(turnTex, {(float)screenWidth * 0.5f - bannerW * 0.5f, 8.0f, bannerW, bannerH});
     }
 
     Texture2D leftCard = (mode == GameMode::VsComputer) ? assets.cardYou : assets.cardP1;
@@ -434,8 +433,8 @@ void Game::drawHUD() const {
     bool leftActive = (state == GameState::Playing && currentPlayer == 0);
     bool rightActive = (state == GameState::Playing && currentPlayer == 1);
 
-    drawPlayerCard(leftCard, {20.0f, 114.0f, 184.0f, 84.0f}, leftActive);
-    drawPlayerCard(rightCard, {(float)screenWidth - 204.0f, 114.0f, 184.0f, 84.0f}, rightActive);
+    drawPlayerCard(leftCard, {20.0f, 322.0f, 162.0f, 195.0f}, leftActive);
+    drawPlayerCard(rightCard, {(float)screenWidth - 182.0f, 322.0f, 162.0f, 195.0f}, rightActive);
 }
 
 void Game::drawVictoryOverlay() {
@@ -453,7 +452,7 @@ void Game::drawVictoryOverlay() {
         }
     }
 
-    DrawRectangle(0, 86, screenWidth, screenHeight - 86, {0, 0, 0, 125});
+    DrawRectangle(0, 86, screenWidth, screenHeight - 86, {0, 0, 0, 130});
 
     Texture2D plaque = assets.winDraw;
     if (state == GameState::Win) {
@@ -465,11 +464,10 @@ void Game::drawVictoryOverlay() {
     }
 
     float cx = (float)screenWidth * 0.5f;
-    float plaqueW = 520.0f;
-    float plaqueH = 268.0f;
-    Rectangle plaqueRect = {cx - plaqueW * 0.5f, (float)screenHeight * 0.5f - plaqueH * 0.5f + 22.0f, plaqueW, plaqueH};
+    float plaqueW = 518.0f;
+    float plaqueH = 280.0f;
+    Rectangle plaqueRect = {cx - plaqueW * 0.5f, 280.0f, plaqueW, plaqueH};
     UI::drawTextureFitted(plaque, plaqueRect);
 
-    btnPlayAgain.rect = {cx - 132.0f, plaqueRect.y + plaqueH - 102.0f, 264.0f, 72.0f};
     btnPlayAgain.draw(assets.btnPlayAgain);
 }

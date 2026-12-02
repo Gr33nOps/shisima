@@ -1,8 +1,8 @@
 const W = 1000;
 const H = 750;
 const BOARD_CX = W * 0.5;
-const BOARD_CY = H * 0.5 + 45;
-const BOARD_R = 220;
+const BOARD_CY = 420;
+const BOARD_R = 216;
 const BOARD_NODE_RATIO = 368 / 1024;
 const PIECE_SIZE = 78;
 const POINT_HIT_R = 40;
@@ -185,14 +185,13 @@ let posCounts = new Map();
 const mouse = { x: -1, y: -1 };
 
 const menuColX = 710;
-const plaqueTop = H * 0.5 - 134 + 22;
 const buttons = {
-  vsAI: { x: menuColX - 185, y: 310, w: 370, h: 86 },
-  local: { x: menuColX - 185, y: 420, w: 370, h: 86 },
-  menu: { x: 20, y: 15, w: 152, h: 54 },
-  restart: { x: W - 244, y: 15, w: 152, h: 54 },
-  sound: { x: W - 74, y: 15, w: 54, h: 54 },
-  playAgain: { x: W * 0.5 - 132, y: plaqueTop + 166, w: 264, h: 72 }
+  vsAI: { x: menuColX - 185, y: 310, w: 370, h: 88 },
+  local: { x: menuColX - 185, y: 422, w: 370, h: 88 },
+  menu: { x: 20, y: 15, w: 156, h: 56 },
+  restart: { x: W - 252, y: 15, w: 156, h: 56 },
+  sound: { x: W - 76, y: 15, w: 56, h: 56 },
+  playAgain: { x: W * 0.5 - 125, y: 448, w: 250, h: 70 }
 };
 
 function hitRect(r, mx, my) {
@@ -491,13 +490,13 @@ function draw(nowSec) {
     const turnName = mode === "ai"
       ? (currentPlayer === 0 ? "turn_your" : "turn_ai")
       : (currentPlayer === 0 ? "turn_p1" : "turn_p2");
-    drawImg(turnName, W * 0.5 - 170, 10, 340, 64);
+    drawImg(turnName, W * 0.5 - 185, 8, 370, 70);
   }
 
   const leftCard = mode === "ai" ? "card_you" : "card_p1";
   const rightCard = mode === "ai" ? "card_ai" : "card_p2";
-  drawCard(leftCard, 20, 114, 184, 84, state === "playing" && currentPlayer === 0);
-  drawCard(rightCard, W - 204, 114, 184, 84, state === "playing" && currentPlayer === 1);
+  drawCard(leftCard, 20, 322, 162, 195, state === "playing" && currentPlayer === 0);
+  drawCard(rightCard, W - 182, 322, 162, 195, state === "playing" && currentPlayer === 1);
 
   if (state === "win" || state === "draw") {
     if (state === "win" && winner >= 0) {
@@ -519,7 +518,7 @@ function draw(nowSec) {
       }
     }
 
-    ctx.fillStyle = "rgba(0, 0, 0, 0.49)";
+    ctx.fillStyle = "rgba(0, 0, 0, 0.51)";
     ctx.fillRect(0, 86, W, H - 86);
 
     let plaque = "win_draw";
@@ -528,7 +527,7 @@ function draw(nowSec) {
         ? (winner === 0 ? "win_you" : "win_ai")
         : (winner === 0 ? "win_p1" : "win_p2");
     }
-    drawImg(plaque, W * 0.5 - 260, plaqueTop, 520, 268);
+    drawImg(plaque, W * 0.5 - 259, 280, 518, 280);
     drawButton("btn_play_again", buttons.playAgain);
   }
 }
