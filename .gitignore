@@ -1,0 +1,10 @@
+build/
+__pycache__/
+*.pyc
+*.exe
+*.obj
+*.o
+*.blend1
+.vscode/
+.DS_Store
+Thumbs.db
